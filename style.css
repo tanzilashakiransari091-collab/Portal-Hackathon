@@ -1,0 +1,559 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* Brand Colors */
+    --primary-green: #34D399;
+    /* Light pleasant green */
+    --dark-green: #065F46;
+    /* Deep green for text */
+    --accent-green: #10B981;
+    /* Standard green */
+
+    /* UI Code Colors - Updated to match screenshot badges */
+    --badge-pending-bg: #FEF3C7;
+    --badge-pending-text: #D97706;
+
+    --badge-resolved-bg: #D1FAE5;
+    --badge-resolved-text: #059669;
+
+    --badge-matching-bg: #DBEAFE;
+    --badge-matching-text: #2563EB;
+
+    /* Neutrals */
+    --bg-light: #F3F4F6;
+    --white: #FFFFFF;
+    --text-main: #1F2937;
+    --text-muted: #6B7280;
+    --border-color: #E5E7EB;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+    --font-main: 'Poppins', sans-serif;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* === UTILITIES === */
+.fw-500 {
+    font-weight: 500;
+}
+
+.fw-600 {
+    font-weight: 600;
+}
+
+.fw-700 {
+    font-weight: 700;
+}
+
+.text-xs {
+    font-size: 0.75rem;
+}
+
+.text-sm {
+    font-size: 0.875rem;
+}
+
+.rounded-xl {
+    border-radius: 1rem;
+}
+
+.rounded-2xl {
+    border-radius: 1.5rem;
+}
+
+.shadow-soft {
+    box-shadow: var(--shadow-md);
+}
+
+.shadow-hover:hover {
+    box-shadow: var(--shadow-lg);
+    transition: all 0.3s ease;
+}
+
+/* === LOGIN PAGE STYLES === */
+.login-body {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #F3F4F6;
+}
+
+.login-card {
+    background: white;
+    width: 1000px;
+    max-width: 95%;
+    height: 600px;
+    display: flex;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+.login-left {
+    flex: 1;
+    background-color: #F8FAFC;
+    position: relative;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Creating the wavy background effect with CSS */
+.login-left::before {
+    content: '';
+    position: absolute;
+    bottom: -50px;
+    left: -50px;
+    width: 200%;
+    height: 300px;
+    background: linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%);
+    border-radius: 50%;
+    transform: rotate(-10deg);
+    z-index: 0;
+    opacity: 0.6;
+}
+
+.login-left::after {
+    content: '';
+    position: absolute;
+    bottom: -100px;
+    left: -20px;
+    width: 180%;
+    height: 280px;
+    background: linear-gradient(135deg, #10B981 0%, #34D399 100%);
+    border-radius: 50%;
+    transform: rotate(-5deg);
+    z-index: 0;
+    opacity: 0.2;
+}
+
+.login-brand {
+    position: relative;
+    z-index: 10;
+    margin-bottom: 2rem;
+}
+
+.brand-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.brand-subtitle {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.login-right {
+    width: 450px;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: white;
+    z-index: 10;
+}
+
+.login-header h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+/* Custom Form Styles to match exact look */
+.form-control-custom {
+    background-color: #F9FAFB;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    color: var(--text-main);
+    transition: all 0.2s;
+}
+
+.form-control-custom:focus {
+    background-color: white;
+    border-color: var(--accent-green);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+    outline: none;
+}
+
+.form-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+}
+
+/* Toggle Switch */
+.role-switch-container {
+    background-color: #F3F4F6;
+    border-radius: 8px;
+    padding: 4px;
+    display: flex;
+    margin-bottom: 1.5rem;
+}
+
+.role-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.role-btn.active {
+    background: white;
+    color: var(--text-main);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary-custom {
+    background-color: #2563EB;
+    /* Bright Blue */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    font-weight: 500;
+    width: 100%;
+    margin-top: 1rem;
+    transition: background 0.2s;
+}
+
+.btn-primary-custom:hover {
+    background-color: #1D4ED8;
+}
+
+.btn-google {
+    background: white;
+    border: 1px solid #E5E7EB;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    width: 100%;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-top: 0;
+    cursor: pointer;
+    transition: background 0.1s;
+}
+
+.btn-google:hover {
+    background-color: #F9FAFB;
+}
+
+/* === DASHBOARD STYLES === */
+.dashboard-container {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 260px;
+    background-color: #ECFDF5;
+    /* Very light green */
+    padding: 1.5rem;
+    border-right: 1px solid #D1FAE5;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--dark-green);
+    margin-bottom: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    color: var(--dark-green);
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+}
+
+.nav-item:hover {
+    background-color: #D1FAE5;
+}
+
+.nav-item.active {
+    background-color: #059669;
+    /* Darker green */
+    color: white;
+}
+
+.nav-item i {
+    width: 24px;
+    margin-right: 8px;
+}
+
+.main-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 2rem;
+    background-color: #F9FAFB;
+}
+
+/* Stats Cards */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-header {
+    margin-bottom: 1rem;
+}
+
+.stat-icon-wrapper {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+}
+
+.bg-blue-soft {
+    background: #DBEAFE;
+    color: #2563EB;
+}
+
+.bg-red-soft {
+    background: #FEE2E2;
+    color: #DC2626;
+}
+
+.bg-green-soft {
+    background: #D1FAE5;
+    color: #059669;
+}
+
+.bg-yellow-soft {
+    background: #FEF3C7;
+    color: #D97706;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Recent Activity */
+.section-header {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--text-main);
+}
+
+.activity-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    border-bottom: 1px solid #F3F4F6;
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-item-icon {
+    width: 40px;
+    height: 40px;
+    background: #F3F4F6;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+
+.activity-item-details {
+    flex: 1;
+}
+
+.activity-title {
+    font-weight: 600;
+    color: var(--text-main);
+    display: block;
+}
+
+.activity-meta {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.status-pending {
+    background: var(--badge-pending-bg);
+    color: var(--badge-pending-text);
+}
+
+.status-resolved {
+    background: var(--badge-resolved-bg);
+    color: var(--badge-resolved-text);
+}
+
+.status-matching {
+    background: var(--badge-matching-bg);
+    color: var(--badge-matching-text);
+}
+
+/* Quick Action Buttons */
+.quick-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.btn-action {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    color: white;
+    transition: opacity 0.2s;
+}
+
+.btn-report {
+    background-color: var(--accent-green);
+}
+
+.btn-complaint {
+    background-color: var(--text-main);
+    /* or a darker green */
+}
+
+/* Actually screenshot uses white btns for secondary? Let's check. Ah, screenshot shows green "Report item", and then white btns. */
+.btn-outline-custom {
+    background: white;
+    border: 1px solid #E5E7EB;
+    color: var(--text-main);
+}
+
+/* Event Cards (Refined) */
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.event-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.event-img-placeholder {
+    height: 160px;
+    background: #E5E7EB;
+    position: relative;
+}
+
+.event-content {
+    padding: 1.5rem;
+}
+
+.event-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.event-date {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+
+/* Admin Specific */
+.admin-notif-sidebar {
+    background: #1F2937;
+    border-radius: 16px;
+    color: white;
+    padding: 1.5rem;
+}
